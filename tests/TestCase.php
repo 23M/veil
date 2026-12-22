@@ -56,6 +56,11 @@ abstract class TestCase extends Orchestra
             $table->text('content');
             $table->timestamps();
         });
+
+        $this->app['db']->connection()->getSchemaBuilder()->create('orders', function ($table) {
+            $table->id();
+            $table->string('order_number')->unique();
+        });
     }
 
     protected function seedUsers(int $count = 3): void
@@ -82,5 +87,13 @@ abstract class TestCase extends Orchestra
                 'updated_at' => now(),
             ]);
         }
+    }
+
+    protected function seedOrders(): void
+    {
+        $this->app['db']->table('orders')->insert([
+            ['order_number' => '7E9190'],
+            ['order_number' => '000123'],
+        ]);
     }
 }

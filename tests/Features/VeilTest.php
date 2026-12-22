@@ -21,6 +21,7 @@ use SignDeck\Veil\Tests\Tables\NumericAnonymizedVeilTable;
 use SignDeck\Veil\Tests\Tables\PartialColumnsVeilTable;
 use SignDeck\Veil\Tests\Tables\QuotedValueVeilTable;
 use SignDeck\Veil\Tests\Tables\RowAccessVeilTable;
+use SignDeck\Veil\Tests\Tables\TestVeilOrdersTable;
 use SignDeck\Veil\Tests\Tables\TestVeilPostsTable;
 use SignDeck\Veil\Tests\Tables\TestVeilUsersTable;
 use SignDeck\Veil\Tests\Tables\UnchangedColumnsVeilTable;
@@ -209,6 +210,19 @@ class VeilTest extends TestCase
 
         // Numeric value should not be quoted
         $this->assertStringContainsString('(999)', $result);
+    }
+
+    #[Test]
+    public function it_quotes_numeric_looking_strings_in_the_export(): void
+    {
+        $this->seedOrders();
+
+        config(['veil.tables' => [TestVeilOrdersTable::class]]);
+
+        $result = $this->exportAndGetContents();
+
+        $this->assertStringContainsString("'7E9190'", $result);
+        $this->assertStringContainsString("'000123'", $result);
     }
 
     #[Test]

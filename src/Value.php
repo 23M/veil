@@ -25,10 +25,6 @@ class Value
             return (string) $value;
         }
 
-        if (is_numeric($value)) {
-            return (string) $value;
-        }
-
         $escaped = str_replace(['\\', "'"], ['\\\\', "\\'"], (string) $value);
 
         return "'{$escaped}'";
